@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon bilan personnalisé — DoseMoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/style.css?v=20260602" />
+  <script src="assets/analytics.js?v=20260603" defer></script>
+</head>
+<body>
+
+<div class="medical-banner" role="note">
+  <span class="medical-banner-inner">
+    <svg class="medical-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span><strong>Information bien-être</strong> — DoseMoi ne pose pas de diagnostic et ne remplace pas l'avis de votre médecin ou pharmacien. <a href="mentions-legales.html">En savoir plus</a></span>
+  </span>
+</div>
+
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="bilan.html" class="nav-link-highlight active">Mon bilan</a></li>
+      <li><a href="symptomes.html">Symptômes</a></li>
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Mon suivi
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="journal.html"><span class="nav-dropdown-ico">📓</span> Mon journal</a></li>
+          <li><a href="agenda.html"><span class="nav-dropdown-ico">📅</span> Mon agenda</a></li>
+        </ul>
+      </li>
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Inspiration
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="recettes.html"><span class="nav-dropdown-ico">🍵</span> Recettes</a></li>
+          <li><a href="livres.html"><span class="nav-dropdown-ico">📖</span> Livres</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="container container-narrow">
+
+    <!-- ===== INTRO (avant de commencer) ===== -->
+    <div id="bilanIntro" class="bilan-intro">
+      <span class="eyebrow">Bilan personnalisé</span>
+      <h1>Découvrez ce dont<br/>votre corps a besoin.</h1>
+      <p class="lead">
+        6 questions, moins de 2 minutes. À l'arrivée, des recommandations
+        sur-mesure, basées sur les avis publics de l'ANSES et l'EFSA.
+      </p>
+
+      <div class="bilan-promesses">
+        <div class="bilan-promesse">
+          <span class="bilan-promesse-ico">🔒</span>
+          <div><strong>100 % privé</strong><br><small>Rien n'est envoyé sur un serveur.</small></div>
+        </div>
+        <div class="bilan-promesse">
+          <span class="bilan-promesse-ico">⏱</span>
+          <div><strong>2 minutes</strong><br><small>6 questions, c'est tout.</small></div>
+        </div>
+        <div class="bilan-promesse">
+          <span class="bilan-promesse-ico">🎯</span>
+          <div><strong>Sur-mesure</strong><br><small>Profil, mode de vie, symptômes.</small></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg" data-action="demarrer-bilan" onclick="demarrerBilan()">Commencer mon bilan →</button>
+
+      <aside class="medical-callout medical-callout--strong" role="note" aria-label="Avertissement médical" style="margin-top:2rem;">
+        <svg class="medical-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Ce bilan n'est pas un diagnostic médical.</strong>
+          <p>Il fournit des <strong>informations bien-être à but éducatif</strong>, basées sur les avis publics de l'<strong>ANSES</strong> et l'<strong>EFSA</strong>. Avant toute prise de complément, <strong>parlez-en à votre médecin ou pharmacien</strong> — particulièrement en cas de grossesse, allaitement, traitement en cours, pathologie chronique, ou si vous êtes mineur(e).</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===== QUIZ ===== -->
+    <div id="bilanQuiz" class="bilan-quiz" style="display: none;">
+      <div class="bilan-progress">
+        <div class="bilan-progress-rail">
+          <div class="bilan-progress-bar" id="progressBar" style="width: 16.6%"></div>
+        </div>
+        <div class="bilan-progress-text">Question <span id="qNum">1</span> / <span id="qTotal">6</span></div>
+      </div>
+
+      <div id="bilanStep" class="bilan-step"></div>
+
+      <div class="bilan-nav">
+        <button id="btnPrev" class="btn btn-secondary" onclick="bilanPrev()" style="visibility: hidden;">‹ Précédent</button>
+        <button id="btnNext" class="btn btn-primary" onclick="bilanNext()">Suivant ›</button>
+      </div>
+    </div>
+
+    <!-- ===== RESULTAT ===== -->
+    <div id="bilanResult" class="bilan-result" style="display: none;"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></h4>
+      <p>Comprendre ses besoins simplement.</p>
+      <div class="footer-social-mini">
+        <a href="https://instagram.com/dosemoi.fr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+          </svg>
+          @dosemoi.fr
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> DoseMoi · Information à but informatif uniquement.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=20260602"></script>
+<script src="assets/script.js?v=20260602"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (typeof initBilan === "function") {
+    initBilan();
+  } else {
+    console.error("[DoseMoi] initBilan() introuvable — assets/script.js n'est peut-être pas à jour. Forcez un rafraîchissement avec Ctrl+F5 (ou Cmd+Shift+R sur Mac).");
+  }
+  // Robustness: attach a redundant click handler in case the inline onclick is blocked or the function wasn't loaded when the HTML parsed
+  document.querySelectorAll('[data-action="demarrer-bilan"], button[onclick*="demarrerBilan"]').forEach(btn => {
+    btn.addEventListener('click', function(e){
+      if (typeof demarrerBilan === "function") {
+        e.preventDefault();
+        demarrerBilan();
+      }
+    });
+  });
+</script>
+</body>
+</html>

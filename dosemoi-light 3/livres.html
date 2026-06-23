@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livres de référence — DoseMoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/style.css?v=20260602" />
+  <script src="assets/analytics.js?v=20260603" defer></script>
+</head>
+<body>
+
+<div class="medical-banner" role="note">
+  <span class="medical-banner-inner">
+    <svg class="medical-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span><strong>Information bien-être</strong> — DoseMoi ne pose pas de diagnostic et ne remplace pas l'avis de votre médecin ou pharmacien. <a href="mentions-legales.html">En savoir plus</a></span>
+  </span>
+</div>
+
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="bilan.html" class="nav-link-highlight">Mon bilan</a></li>
+      <li><a href="symptomes.html">Symptômes</a></li>
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Mon suivi
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="journal.html"><span class="nav-dropdown-ico">📓</span> Mon journal</a></li>
+          <li><a href="agenda.html"><span class="nav-dropdown-ico">📅</span> Mon agenda</a></li>
+        </ul>
+      </li>
+      <li class="nav-item has-dropdown has-active">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Inspiration
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="recettes.html"><span class="nav-dropdown-ico">🍵</span> Recettes</a></li>
+          <li><a href="livres.html" class="active"><span class="nav-dropdown-ico">📖</span> Livres</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="intro-bloc">
+      <span class="eyebrow">Pour aller plus loin</span>
+      <h1>Mes livres de référence</h1>
+      <p>
+        Les ouvrages que je vous recommande pour comprendre ce que vous mettez dans votre corps.
+        <br><em>(Liste à personnaliser avec vos propres références et photos de couverture.)</em>
+      </p>
+    </div>
+
+    <div class="livres-grid">
+
+      <!--
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        ✏️  COMMENT METTRE VOS VRAIES PHOTOS DE COUVERTURE
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        1) Créez le dossier  assets/images/livres/
+        2) Déposez vos photos (ex : charme-intestin.jpg, seignalet.jpg…)
+        3) Dans chaque carte ci-dessous, DÉCOMMENTEZ la ligne <img …>
+           et adaptez le src. La photo couvrira automatiquement le placeholder.
+        4) Si la photo ne charge pas, le placeholder reste visible (joli fallback).
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      -->
+
+      <article class="livre-card">
+        <div class="livre-cover" style="--g1: var(--sage-200); --g2: var(--sage-500);">
+          <!-- <img src="assets/images/livres/charme-intestin.jpg" alt="Le charme discret de l'intestin"> -->
+          <div class="livre-placeholder">
+            <span class="ph-icon">📖</span>
+            <span class="ph-title">Le charme discret<br>de l'intestin</span>
+            <span class="ph-auteur">Giulia Enders</span>
+          </div>
+        </div>
+        <div class="livre-body">
+          <span class="livre-theme">Microbiote · Best-seller</span>
+          <h2>Le charme discret de l'intestin</h2>
+          <div class="livre-auteur">Giulia Enders <span class="livre-annee">· 2014</span></div>
+          <p>
+            Le livre qui a rendu le microbiote intestinal grand public. La biologiste allemande
+            explique simplement comment notre "deuxième cerveau" pilote l'immunité, l'humeur et
+            l'énergie. À lire avant toute cure de probiotiques.
+          </p>
+          <div class="livre-meta">≈ 280 pages · Actes Sud</div>
+        </div>
+      </article>
+
+      <article class="livre-card">
+        <div class="livre-cover" style="--g1: var(--terra-300); --g2: var(--terra-500);">
+          <!-- <img src="assets/images/livres/seignalet.jpg" alt="L'alimentation ou la troisième médecine"> -->
+          <div class="livre-placeholder">
+            <span class="ph-icon">📖</span>
+            <span class="ph-title">L'alimentation<br>ou la 3<sup>e</sup> médecine</span>
+            <span class="ph-auteur">Dr Jean Seignalet</span>
+          </div>
+        </div>
+        <div class="livre-body">
+          <span class="livre-theme">Nutrition · Classique</span>
+          <h2>L'alimentation ou la troisième médecine</h2>
+          <div class="livre-auteur">Dr Jean Seignalet <span class="livre-annee">· 1996</span></div>
+          <p>
+            La référence française sur le lien alimentation – maladies chroniques. Le Dr Seignalet
+            défend l'idée que l'inflammation de l'intestin perméable est à l'origine de nombreuses
+            pathologies. Un ouvrage dense, mais fondateur.
+          </p>
+          <div class="livre-meta">≈ 800 pages · Éditions du Rocher</div>
+        </div>
+      </article>
+
+      <article class="livre-card">
+        <div class="livre-cover" style="--g1: var(--sage-300); --g2: var(--terra-300);">
+          <!-- <img src="assets/images/livres/souccar.jpg" alt="La meilleure façon de manger"> -->
+          <div class="livre-placeholder">
+            <span class="ph-icon">📖</span>
+            <span class="ph-title">La meilleure façon<br>de manger</span>
+            <span class="ph-auteur">Souccar · Houlbert</span>
+          </div>
+        </div>
+        <div class="livre-body">
+          <span class="livre-theme">Pratique · Quotidien</span>
+          <h2>La meilleure façon de manger</h2>
+          <div class="livre-auteur">Thierry Souccar &amp; Angélique Houlbert <span class="livre-annee">· 2013</span></div>
+          <p>
+            Le guide de référence de l'équipe LaNutrition.fr : aliment par aliment, ce qu'il faut
+            privilégier, ce qu'il faut éviter, et pourquoi. Très utile pour comprendre ce que
+            l'assiette couvre avant d'envisager les compléments.
+          </p>
+          <div class="livre-meta">≈ 330 pages · Thierry Souccar Éditions</div>
+        </div>
+      </article>
+
+      <article class="livre-card">
+        <div class="livre-cover" style="--g1: var(--terra-200); --g2: var(--sage-400);">
+          <!-- <img src="assets/images/livres/chevallier.jpg" alt="Mes ordonnances alimentaires"> -->
+          <div class="livre-placeholder">
+            <span class="ph-icon">📖</span>
+            <span class="ph-title">Mes ordonnances<br>alimentaires</span>
+            <span class="ph-auteur">Dr Laurent Chevallier</span>
+          </div>
+        </div>
+        <div class="livre-body">
+          <span class="livre-theme">Ordonnances · Vie pratique</span>
+          <h2>Mes ordonnances alimentaires</h2>
+          <div class="livre-auteur">Dr Laurent Chevallier <span class="livre-annee">· 2020</span></div>
+          <p>
+            Plus de 100 troubles du quotidien (fatigue, sommeil, digestion, immunité…) avec, pour
+            chacun, les recommandations alimentaires précises et les compléments éventuels. Écrit
+            par un médecin nutritionniste hospitalier.
+          </p>
+          <div class="livre-meta">≈ 350 pages · Fayard</div>
+        </div>
+      </article>
+
+      <article class="livre-card">
+        <div class="livre-cover" style="--g1: var(--sage-400); --g2: var(--terra-300);">
+          <!-- <img src="assets/images/livres/cieur.jpg" alt="Le grand livre des plantes médicinales"> -->
+          <div class="livre-placeholder">
+            <span class="ph-icon">📖</span>
+            <span class="ph-title">Le grand livre<br>des plantes médicinales</span>
+            <span class="ph-auteur">Christine Cieur</span>
+          </div>
+        </div>
+        <div class="livre-body">
+          <span class="livre-theme">Phytothérapie · Plantes</span>
+          <h2>Le grand livre des plantes médicinales</h2>
+          <div class="livre-auteur">Christine Cieur <span class="livre-annee">· 2018</span></div>
+          <p>
+            Une encyclopédie illustrée par une docteure en pharmacie : 100 plantes médicinales,
+            leurs propriétés validées, leurs précautions d'emploi. Complémentaire des compléments
+            classiques quand on cherche des approches plus douces.
+          </p>
+          <div class="livre-meta">≈ 240 pages · Rustica Éditions</div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="disclaimer" style="margin-top: 3rem;">
+      <span class="icon">📝</span>
+      <div>
+        <strong>À personnaliser :</strong> remplacez les titres, auteurs et descriptions par
+        vos vrais coups de cœur. Pour les couvertures, déposez les photos dans
+        <code>assets/images/livres/</code> et décommentez la balise <code>&lt;img&gt;</code>
+        de chaque carte (instructions dans le HTML).
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></h4>
+      <p>Comprendre ses besoins simplement.</p>
+      <div class="footer-social-mini">
+        <a href="https://instagram.com/dosemoi.fr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+          </svg>
+          @dosemoi.fr
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> DoseMoi · Information à but informatif uniquement.
+      · <a href="complements.html" style="color: var(--sage-300);">Bibliothèque des compléments</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

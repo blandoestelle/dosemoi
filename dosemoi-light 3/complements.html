@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiches compléments — DoseMoi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/style.css?v=20260602" />
+  <script src="assets/analytics.js?v=20260603" defer></script>
+</head>
+<body>
+
+<div class="medical-banner" role="note">
+  <span class="medical-banner-inner">
+    <svg class="medical-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span><strong>Information bien-être</strong> — DoseMoi ne pose pas de diagnostic et ne remplace pas l'avis de votre médecin ou pharmacien. <a href="mentions-legales.html">En savoir plus</a></span>
+  </span>
+</div>
+
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="bilan.html" class="nav-link-highlight">Mon bilan</a></li>
+      <li><a href="symptomes.html">Symptômes</a></li>
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Mon suivi
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="journal.html"><span class="nav-dropdown-ico">📓</span> Mon journal</a></li>
+          <li><a href="agenda.html"><span class="nav-dropdown-ico">📅</span> Mon agenda</a></li>
+        </ul>
+      </li>
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Inspiration
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg>
+        </button>
+        <ul class="nav-dropdown">
+          <li><a href="recettes.html"><span class="nav-dropdown-ico">🍵</span> Recettes</a></li>
+          <li><a href="livres.html"><span class="nav-dropdown-ico">📖</span> Livres</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <span class="eyebrow">Bibliothèque</span>
+      <h1>Toutes les fiches compléments</h1>
+      <p class="lead" style="max-width: 620px; margin: 0.6rem auto 0;">
+        Posologie, moment de prise, durée, interactions, contre-indications — toutes les infos
+        utiles pour ne plus se complémenter au hasard.
+      </p>
+    </div>
+
+    <div class="search-bar">
+      <span style="color: var(--ink-mute); margin-right: 0.6rem;">🔍</span>
+      <input type="text" id="searchInput" placeholder="Chercher un complément (magnésium, oméga 3, collagène...)">
+    </div>
+
+    <div id="categoriesFilter" class="categories-filter"></div>
+
+    <div id="complementsCount" class="complements-count"></div>
+
+    <div id="complementsGrid" class="complements-grid"></div>
+
+    <div class="disclaimer" style="margin-top: 3rem;">
+      <span class="icon">ℹ️</span>
+      <div>
+        Les informations présentées sont issues des références ANSES et EFSA, et synthétisées à titre informatif.
+        Elles ne remplacent pas l'avis d'un médecin, d'un pharmacien ou d'un diététicien.
+        En cas de traitement médicamenteux, de pathologie chronique, de grossesse ou d'allaitement, demandez toujours un avis professionnel avant de débuter une cure.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal détail -->
+  <div class="modal-overlay" id="modal" onclick="if(event.target===this) fermerModal();">
+    <div class="modal">
+      <button class="modal-close" onclick="fermerModal()" aria-label="Fermer">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4><span class="brand-dose">Dose</span><span class="brand-moi">Moi</span></h4>
+      <p>L'appli qui vous aide à comprendre ce que votre corps réclame vraiment.</p>
+      <div class="footer-social-mini">
+        <a href="https://instagram.com/dosemoi.fr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+          </svg>
+          @dosemoi.fr
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> DoseMoi — Information à but informatif uniquement, ne remplace pas un avis médical.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=20260602"></script>
+<script src="assets/script.js?v=20260602"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  initComplements();
+</script>
+</body>
+</html>
